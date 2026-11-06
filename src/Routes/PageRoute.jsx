@@ -15,6 +15,7 @@ import UserExam from "../components/pages/protected/Exam";
 import UserPractice from "../components/pages/protected/Practice";
 import LeaderBoard from "../components/pages/protected/LeaderBoard";
 import Profile from "../components/pages/protected/Profile";
+import Logout from "../clickHandle/Logout";
 
 function PageRoute() {
   return (
@@ -33,6 +34,7 @@ function PageRoute() {
         <Route path="/User/Practice" element={<UserPractice />} />
         <Route path="/User/LeaderBoard" element={<LeaderBoard />} />
         <Route path="/User/Profile" element={<Profile />} />
+        <Route path="/User/Logout" element={<Logout />} />
       </Routes>
     </div>
   );

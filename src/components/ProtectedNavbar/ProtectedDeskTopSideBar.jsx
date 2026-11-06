@@ -116,7 +116,7 @@ export default function ProtectedDeskTopSideBar({ onIsClick }) {
 
           <div className="w-full relative my-2">
             <NavLink
-              to={"/Login"}
+              to={"/User/Logout"}
               className={
                 "w-full flex dark:text-gray-300 dark:hover:bg-gray-700 hover:bg-gray-200 px-5 py-2 rounded-2xl text-[14px] transition-all duration-200 font-bold"
               }
@@ -204,7 +204,7 @@ export default function ProtectedDeskTopSideBar({ onIsClick }) {
 
           <div className="w-full relative my-2">
             <NavLink
-              to={"/Login"}
+              to={"/User/Logout"}
               className={
                 "flex dark:text-gray-300 dark:hover:bg-gray-700 items-center justify-center mx-2 p-2 hover:bg-gray-200 rounded-xl text-[14px] transition-all duration-200 font-bold"
               }
