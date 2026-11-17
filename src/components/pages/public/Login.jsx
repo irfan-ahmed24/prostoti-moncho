@@ -1,10 +1,7 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
 export default function Login() {
-  const navigate = useNavigate();
-
   const [formData, setFormData] = useState({
     username: "",
     password: "",
@@ -15,10 +12,12 @@ export default function Login() {
 
   // Input Change
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
   // Login Submit
@@ -32,7 +31,7 @@ export default function Login() {
       const response = await axios.post(
         "http://127.0.0.1:8000/api/login",
         {
-          username: formData.username,
+          username: formData.username.trim(),
           password: formData.password,
         },
         {
@@ -40,62 +39,61 @@ export default function Login() {
             "Content-Type": "application/json",
             Accept: "application/json",
           },
-        }
+        },
       );
 
+      // Check Login Success
       if (response.status === 200) {
-
         // Get User Information
         const user = response.data.user;
 
-        // Get Profile Image URL
-        const profileImage = response.data.profile_image_url;
+        // Get Token
+        const token = response.data.token;
+
+        // Get Profile Image
+        const profileImage = response.data.profile_image_url || "";
+
+        // Check Backend Response
+        if (!user || !token) {
+          throw new Error("Invalid login response!");
+        }
 
         // Save Token
-        localStorage.setItem(
-          "token",
-          response.data.token
-        );
+        localStorage.setItem("token", token);
 
-        // Save Complete User Information
+        // Save User Information
         localStorage.setItem(
           "user",
           JSON.stringify({
             ...user,
             profile_image_url: profileImage,
-          })
+          }),
         );
 
-        // Save Profile Image Separately
-        localStorage.setItem(
-          "profile_image_url",
-          profileImage || ""
-        );
+        // Save Profile Image
+        localStorage.setItem("profile_image_url", profileImage);
 
-        // Redirect to Dashboard
-        navigate("/User/Index");
+        // Full Website Reload + Redirect
+        window.location.href = "/User/Index";
       }
-
     } catch (err) {
+      console.error("Login Error:", err);
 
       if (err.response) {
-
         if (err.response.status === 401) {
           setError("ইউজারনেম/ইমেইল অথবা পাসওয়ার্ড ভুল!");
-        } 
-        else if (err.response.status === 422) {
+        } else if (err.response.status === 422) {
           setError("সঠিক তথ্য প্রদান করুন!");
-        } 
-        else {
-          setError(
-            err.response.data.message || "Login failed!"
-          );
+        } else {
+          setError(err.response.data?.message || "Login failed!");
         }
-
       } else {
-        setError("সার্ভারের সাথে সংযোগ করা যাচ্ছে না!");
+        setError(
+          err.message === "Invalid login response!"
+            ? "সার্ভার থেকে সঠিক তথ্য পাওয়া যায়নি!"
+            : "সার্ভারের সাথে সংযোগ করা যাচ্ছে না!",
+        );
       }
-
     } finally {
       setLoading(false);
     }
@@ -103,29 +101,20 @@ export default function Login() {
 
   return (
     <div className="p-5">
-
-      <h1 className="my-3 font-semibold dark:text-gray-300">
-        সাইন ইন
-      </h1>
+      <h1 className="my-3 font-semibold dark:text-gray-300">সাইন ইন</h1>
 
       <p className="h-[1px] w-full bg-black dark:bg-gray-100 opacity-30"></p>
 
       <div className="flex justify-center items-center">
-
         <div className="bg-white dark:bg-[#021330] w-full dark:text-gray-300 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all mt-14 p-8 sm:max-w-[30rem]">
-
           <h1 className="text-3xl font-bold text-center mb-6 dark:text-gray-300">
             লগইন করুন
           </h1>
 
           <form onSubmit={handleSubmit}>
-
             {/* Username or Email */}
             <div className="mb-4">
-
-              <label htmlFor="username">
-                ইউজারনেম অথবা ইমেইল
-              </label>
+              <label htmlFor="username">ইউজারনেম অথবা ইমেইল</label>
 
               <br />
 
@@ -140,15 +129,11 @@ export default function Login() {
                 placeholder="Username অথবা Email"
                 className="w-full border dark:bg-[#052255] border-gray-500 py-2 px-3 rounded-lg focus:outline-blue-700"
               />
-
             </div>
 
             {/* Password */}
             <div className="mb-4">
-
-              <label htmlFor="password">
-                পাসওয়ার্ড
-              </label>
+              <label htmlFor="password">পাসওয়ার্ড</label>
 
               <br />
 
@@ -163,15 +148,10 @@ export default function Login() {
                 placeholder="পাসওয়ার্ড লিখুন"
                 className="w-full border dark:bg-[#052255] border-gray-500 py-2 px-3 rounded-lg focus:outline-blue-700"
               />
-
             </div>
 
             {/* Error Message */}
-            {error && (
-              <p className="text-red-500 text-sm mb-3">
-                {error}
-              </p>
-            )}
+            {error && <p className="text-red-500 text-sm mb-3">{error}</p>}
 
             {/* Login Button */}
             <button
@@ -181,13 +161,9 @@ export default function Login() {
             >
               {loading ? "লগইন হচ্ছে..." : "লগইন"}
             </button>
-
           </form>
-
         </div>
-
       </div>
-
     </div>
   );
 }
