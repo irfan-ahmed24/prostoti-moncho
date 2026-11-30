@@ -1,0 +1,275 @@
+{
+  "className": "নবম শ্রেণি",
+  "subjects": [
+    {
+      "id": "mathematics",
+      "name": "গণিত",
+      "chapters": [
+        {
+          "id": "fractions",
+          "name": "ভগ্নাংশ ও শতকরা",
+          "durationMinutes": 5,
+          "questions": [
+            {
+              "id": "math-fractions-1",
+              "prompt": "১/২ + ১/৩ = কত?",
+              "options": ["২/৫", "৫/৬", "২/৬", "১/৬"],
+              "answerIndex": 1,
+              "explanation": "সমহর করলে ১/২ = ৩/৬ এবং ১/৩ = ২/৬। তাই যোগফল ৫/৬।",
+              "difficulty": "সহজ",
+              "source": "ডেমো প্রশ্ন"
+            },
+            {
+              "id": "math-fractions-2",
+              "prompt": "২০০-এর ১৫% কত?",
+              "options": ["২০", "২৫", "৩০", "৩৫"],
+              "answerIndex": 2,
+              "explanation": "২০০ × ১৫/১০০ = ৩০।",
+              "difficulty": "সহজ",
+              "source": "ডেমো প্রশ্ন"
+            },
+            {
+              "id": "math-fractions-3",
+              "prompt": "৩:৫ অনুপাতে মোট ৪০ ভাগ করলে প্রথম অংশ কত?",
+              "options": ["১৫", "২০", "২৪", "২৫"],
+              "answerIndex": 0,
+              "explanation": "মোট অনুপাত ৩ + ৫ = ৮। প্রথম অংশ = ৪০ × ৩/৮ = ১৫।",
+              "difficulty": "মাঝারি",
+              "source": "ডেমো প্রশ্ন"
+            }
+          ]
+        },
+        {
+          "id": "algebra",
+          "name": "বীজগাণিতিক সমীকরণ",
+          "durationMinutes": 5,
+          "questions": [
+            {
+              "id": "math-algebra-1",
+              "prompt": "x + ৫ = ১২ হলে x-এর মান কত?",
+              "options": ["৫", "৭", "১২", "১৭"],
+              "answerIndex": 1,
+              "explanation": "উভয় পাশ থেকে ৫ বিয়োগ করলে x = ১২ − ৫ = ৭।",
+              "difficulty": "সহজ",
+              "source": "ডেমো প্রশ্ন"
+            },
+            {
+              "id": "math-algebra-2",
+              "prompt": "২x = ১৮ হলে x-এর মান কত?",
+              "options": ["৬", "৮", "৯", "১৬"],
+              "answerIndex": 2,
+              "explanation": "উভয় পাশকে ২ দিয়ে ভাগ করলে x = ১৮ ÷ ২ = ৯।",
+              "difficulty": "সহজ",
+              "source": "ডেমো প্রশ্ন"
+            },
+            {
+              "id": "math-algebra-3",
+              "prompt": "x = ৩ হলে ২x² + ১-এর মান কত?",
+              "options": ["১৩", "১৭", "১৯", "২১"],
+              "answerIndex": 2,
+              "explanation": "২ × ৩² + ১ = ২ × ৯ + ১ = ১৯।",
+              "difficulty": "মাঝারি",
+              "source": "ডেমো প্রশ্ন"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "name": "বিজ্ঞান",
+      "chapters": [
+        {
+          "id": "living-world",
+          "name": "জীবজগৎ ও কোষ",
+          "durationMinutes": 5,
+          "questions": [
+            {
+              "id": "science-cell-1",
+              "prompt": "উদ্ভিদ কোষে সালোকসংশ্লেষণ প্রধানত কোথায় ঘটে?",
+              "options": ["নিউক্লিয়াসে", "ক্লোরোপ্লাস্টে", "রাইবোজোমে", "কোষপ্রাচীরে"],
+              "answerIndex": 1,
+              "explanation": "ক্লোরোপ্লাস্টে থাকা ক্লোরোফিল সূর্যালোক শোষণ করে সালোকসংশ্লেষণে সাহায্য করে।",
+              "difficulty": "সহজ",
+              "source": "ডেমো প্রশ্ন"
+            },
+            {
+              "id": "science-cell-2",
+              "prompt": "কোষের কার্যক্রম নিয়ন্ত্রণ করে কোন অঙ্গাণু?",
+              "options": ["কোষঝিল্লি", "নিউক্লিয়াস", "ভ্যাকুওল", "সাইটোপ্লাজম"],
+              "answerIndex": 1,
+              "explanation": "নিউক্লিয়াসে থাকা জিনগত উপাদান কোষের বিভিন্ন কার্যক্রম নিয়ন্ত্রণে ভূমিকা রাখে।",
+              "difficulty": "সহজ",
+              "source": "ডেমো প্রশ্ন"
+            },
+            {
+              "id": "science-cell-3",
+              "prompt": "জীবদেহের গঠন ও কাজের মৌলিক একক কোনটি?",
+              "options": ["অঙ্গ", "টিস্যু", "কোষ", "অঙ্গতন্ত্র"],
+              "answerIndex": 2,
+              "explanation": "কোষ জীবদেহের গঠন ও কাজের মৌলিক একক।",
+              "difficulty": "সহজ",
+              "source": "ডেমো প্রশ্ন"
+            }
+          ]
+        },
+        {
+          "id": "matter",
+          "name": "পদার্থ ও শক্তি",
+          "durationMinutes": 5,
+          "questions": [
+            {
+              "id": "science-matter-1",
+              "prompt": "পানির রাসায়নিক সংকেত কোনটি?",
+              "options": ["CO₂", "O₂", "H₂O", "NaCl"],
+              "answerIndex": 2,
+              "explanation": "পানির একটি অণুতে দুটি হাইড্রোজেন পরমাণু ও একটি অক্সিজেন পরমাণু থাকে: H₂O।",
+              "difficulty": "সহজ",
+              "source": "ডেমো প্রশ্ন"
+            },
+            {
+              "id": "science-matter-2",
+              "prompt": "শব্দ চলাচলের জন্য কী প্রয়োজন?",
+              "options": ["শূন্যস্থান", "একটি মাধ্যম", "শুধু আলো", "চৌম্বক ক্ষেত্র"],
+              "answerIndex": 1,
+              "explanation": "শব্দ তরঙ্গের চলাচলের জন্য বায়ু, পানি বা কঠিন পদার্থের মতো মাধ্যম প্রয়োজন।",
+              "difficulty": "সহজ",
+              "source": "ডেমো প্রশ্ন"
+            },
+            {
+              "id": "science-matter-3",
+              "prompt": "কোন অবস্থায় পদার্থের নির্দিষ্ট আকার ও আয়তন থাকে?",
+              "options": ["কঠিন", "তরল", "বায়বীয়", "প্লাজমা"],
+              "answerIndex": 0,
+              "explanation": "কঠিন পদার্থের নির্দিষ্ট আকার ও নির্দিষ্ট আয়তন থাকে।",
+              "difficulty": "সহজ",
+              "source": "ডেমো প্রশ্ন"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "name": "ইংরেজি",
+      "chapters": [
+        {
+          "id": "grammar",
+          "name": "Grammar Essentials",
+          "durationMinutes": 5,
+          "questions": [
+            {
+              "id": "english-grammar-1",
+              "prompt": "Choose the correct plural form of “child”.",
+              "options": ["Childs", "Childes", "Children", "Childrens"],
+              "answerIndex": 2,
+              "explanation": "“Children” is the irregular plural form of “child”.",
+              "difficulty": "সহজ",
+              "source": "Demo question"
+            },
+            {
+              "id": "english-grammar-2",
+              "prompt": "Choose the correct sentence.",
+              "options": [
+                "She go to school.",
+                "She goes to school.",
+                "She going to school.",
+                "She gone to school."
+              ],
+              "answerIndex": 1,
+              "explanation": "In the simple present, “she” takes the verb form “goes”.",
+              "difficulty": "সহজ",
+              "source": "Demo question"
+            },
+            {
+              "id": "english-grammar-3",
+              "prompt": "Which word is an adjective in “The bright moon appeared”?",
+              "options": ["The", "bright", "moon", "appeared"],
+              "answerIndex": 1,
+              "explanation": "“Bright” describes the noun “moon”, so it is an adjective.",
+              "difficulty": "সহজ",
+              "source": "Demo question"
+            }
+          ]
+        },
+        {
+          "id": "vocabulary",
+          "name": "Vocabulary Builder",
+          "durationMinutes": 5,
+          "questions": [
+            {
+              "id": "english-vocabulary-1",
+              "prompt": "Choose a synonym for “rapid”.",
+              "options": ["Slow", "Fast", "Quiet", "Small"],
+              "answerIndex": 1,
+              "explanation": "“Fast” has a similar meaning to “rapid”.",
+              "difficulty": "সহজ",
+              "source": "Demo question"
+            },
+            {
+              "id": "english-vocabulary-2",
+              "prompt": "What is the opposite of “ancient”?",
+              "options": ["Old", "Historic", "Modern", "Former"],
+              "answerIndex": 2,
+              "explanation": "“Modern” means belonging to the present or recent times, opposite to “ancient”.",
+              "difficulty": "সহজ",
+              "source": "Demo question"
+            },
+            {
+              "id": "english-vocabulary-3",
+              "prompt": "Choose the correct meaning of “honest”.",
+              "options": ["Truthful", "Careless", "Nervous", "Silent"],
+              "answerIndex": 0,
+              "explanation": "An honest person tells the truth and acts fairly.",
+              "difficulty": "সহজ",
+              "source": "Demo question"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "attempts": [
+    {
+      "id": "attempt-1",
+      "title": "ভগ্নাংশ ও শতকরা",
+      "subject": "গণিত",
+      "correct": 7,
+      "total": 10,
+      "date": "গতকাল"
+    },
+    {
+      "id": "attempt-2",
+      "title": "জীবজগৎ ও কোষ",
+      "subject": "বিজ্ঞান",
+      "correct": 8,
+      "total": 10,
+      "date": "২ দিন আগে"
+    },
+    {
+      "id": "attempt-3",
+      "title": "Grammar Essentials",
+      "subject": "ইংরেজি",
+      "correct": 6,
+      "total": 10,
+      "date": "৪ দিন আগে"
+    }
+  ],
+  "leaderboard": [
+    {
+      "rank": 1,
+      "name": "নিশাত রহমান",
+      "score": 96
+    },
+    {
+      "rank": 2,
+      "name": "আরিফ হাসান",
+      "score": 92
+    },
+    {
+      "rank": 3,
+      "name": "তাসনিম আক্তার",
+      "score": 88
+    }
+  ]
+}
