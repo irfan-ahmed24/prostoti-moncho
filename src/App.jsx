@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 
 // Import Components
 import PageRoute from "./Routes/PageRoute";
@@ -9,8 +10,11 @@ import { DarkContext } from "./USE_CONTEXT_HOOkS/DarkContext";
 // Protected Components
 import ProtectedDeskTopSideBar from "./components/ProtectedNavbar/ProtectedDeskTopSideBar";
 import ProtectedMobileNav from "./components/ProtectedNavbar/ProtectedMobileNav";
+import AdminRoute from "./Routes/AdminRoute";
 
 function App() {
+  const location = useLocation();
+  const isAdminRoute = location.pathname.toLowerCase().startsWith("/admin");
 
   // Check Login Status from LocalStorage
   const [isLoggedIn, setIsLoggedIn] = useState(
@@ -52,6 +56,14 @@ function App() {
     };
 
   }, []);
+
+  if (isAdminRoute) {
+    return (
+      <DarkContext.Provider value={{ theme, setTheme }}>
+        <AdminRoute />
+      </DarkContext.Provider>
+    );
+  }
 
   return (
     <DarkContext.Provider value={{ theme, setTheme }}>
