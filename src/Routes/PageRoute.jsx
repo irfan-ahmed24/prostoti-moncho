@@ -45,6 +45,18 @@ function PageRoute() {
 
         <Route path="/User/Academic" element={<UserAcademic />} />
 
+        <Route path="/User/Academic/:classId" element={<UserAcademic />} />
+
+        <Route
+          path="/User/Academic/:classId/:subjectId"
+          element={<UserAcademic />}
+        />
+
+        <Route
+          path="/User/Academic/:classId/:subjectId/:chapterId"
+          element={<UserAcademic />}
+        />
+
         <Route path="/User/Exam" element={<UserExam />} />
 
         <Route path="/User/Practice" element={<UserPractice />} />
