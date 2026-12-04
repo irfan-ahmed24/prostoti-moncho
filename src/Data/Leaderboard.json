@@ -1,0 +1,60 @@
+{
+  "students": [
+    {
+      "id": "student-1",
+      "name": "নিশাত রহমান",
+      "className": "দশম শ্রেণি",
+      "streak": 18,
+      "scores": { "weekly": 960, "monthly": 3820, "overall": 24850 }
+    },
+    {
+      "id": "student-2",
+      "name": "আরিফ হাসান",
+      "className": "নবম শ্রেণি",
+      "streak": 12,
+      "scores": { "weekly": 920, "monthly": 3610, "overall": 23120 }
+    },
+    {
+      "id": "student-3",
+      "name": "তাসনিম আক্তার",
+      "className": "দশম শ্রেণি",
+      "streak": 15,
+      "scores": { "weekly": 880, "monthly": 3490, "overall": 22540 }
+    },
+    {
+      "id": "student-4",
+      "name": "মাহির চৌধুরী",
+      "className": "অষ্টম শ্রেণি",
+      "streak": 9,
+      "scores": { "weekly": 845, "monthly": 3280, "overall": 21980 }
+    },
+    {
+      "id": "student-5",
+      "name": "সামিয়া ইসলাম",
+      "className": "নবম শ্রেণি",
+      "streak": 21,
+      "scores": { "weekly": 820, "monthly": 3170, "overall": 20760 }
+    },
+    {
+      "id": "student-6",
+      "name": "রায়হান কবির",
+      "className": "দশম শ্রেণি",
+      "streak": 7,
+      "scores": { "weekly": 790, "monthly": 3040, "overall": 19840 }
+    },
+    {
+      "id": "student-7",
+      "name": "নাবিলা রহমান",
+      "className": "অষ্টম শ্রেণি",
+      "streak": 11,
+      "scores": { "weekly": 765, "monthly": 2890, "overall": 18760 }
+    },
+    {
+      "id": "student-8",
+      "name": "ফারহান আহমেদ",
+      "className": "নবম শ্রেণি",
+      "streak": 6,
+      "scores": { "weekly": 730, "monthly": 2760, "overall": 17920 }
+    }
+  ]
+}

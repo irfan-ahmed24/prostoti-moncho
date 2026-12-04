@@ -1,0 +1,147 @@
+{
+  "subjects": [
+    { "id": "math", "name": "গণিত" },
+    { "id": "science", "name": "বিজ্ঞান" },
+    { "id": "english", "name": "ইংরেজি" },
+    { "id": "bangla", "name": "বাংলা" }
+  ],
+  "sets": [
+    {
+      "id": "fractions-percentages",
+      "subjectId": "math",
+      "subject": "গণিত",
+      "chapter": "ভগ্নাংশ ও শতকরা",
+      "title": "ভগ্নাংশের মজার অঙ্ক",
+      "description": "ভগ্নাংশ, শতকরা আর অনুপাতের সহজ কিছু প্রশ্নে দক্ষতা ঝালিয়ে নাও।",
+      "difficulty": "সহজ",
+      "durationMinutes": 5,
+      "questions": [
+        {
+          "id": "fraction-1",
+          "prompt": "১/২ + ১/৩ = কত?",
+          "options": ["২/৫", "৫/৬", "২/৬", "১/৬"],
+          "answerIndex": 1,
+          "explanation": "সমহর করলে ১/২ = ৩/৬ এবং ১/৩ = ২/৬। তাই যোগফল ৫/৬।"
+        },
+        {
+          "id": "fraction-2",
+          "prompt": "২০০-এর ১৫% কত?",
+          "options": ["২০", "২৫", "৩০", "৩৫"],
+          "answerIndex": 2,
+          "explanation": "২০০ × ১৫/১০০ = ৩০।"
+        },
+        {
+          "id": "fraction-3",
+          "prompt": "৩:৫ অনুপাতে মোট ৪০ ভাগ করলে প্রথম অংশ কত?",
+          "options": ["১৫", "২০", "২৪", "২৫"],
+          "answerIndex": 0,
+          "explanation": "মোট অনুপাত ৩ + ৫ = ৮। প্রথম অংশ = ৪০ × ৩/৮ = ১৫।"
+        }
+      ]
+    },
+    {
+      "id": "living-world",
+      "subjectId": "science",
+      "subject": "বিজ্ঞান",
+      "chapter": "জীবজগৎ ও কোষ",
+      "title": "কোষের ভেতর-বাহির",
+      "description": "কোষের গঠন ও কাজ নিয়ে এই ছোট্ট কুইজে নিজের ধারণা যাচাই করো।",
+      "difficulty": "সহজ",
+      "durationMinutes": 5,
+      "questions": [
+        {
+          "id": "cell-1",
+          "prompt": "উদ্ভিদ কোষে সালোকসংশ্লেষণ প্রধানত কোথায় ঘটে?",
+          "options": ["নিউক্লিয়াসে", "ক্লোরোপ্লাস্টে", "রাইবোজোমে", "কোষপ্রাচীরে"],
+          "answerIndex": 1,
+          "explanation": "ক্লোরোপ্লাস্টে থাকা ক্লোরোফিল সূর্যালোক শোষণ করে সালোকসংশ্লেষণে সাহায্য করে।"
+        },
+        {
+          "id": "cell-2",
+          "prompt": "জীবদেহের গঠন ও কাজের মৌলিক একক কোনটি?",
+          "options": ["অঙ্গ", "টিস্যু", "কোষ", "অঙ্গতন্ত্র"],
+          "answerIndex": 2,
+          "explanation": "কোষ জীবদেহের গঠন ও কাজের মৌলিক একক।"
+        },
+        {
+          "id": "cell-3",
+          "prompt": "কোষের কার্যক্রম নিয়ন্ত্রণ করে কোন অঙ্গাণু?",
+          "options": ["কোষঝিল্লি", "নিউক্লিয়াস", "ভ্যাকুওল", "সাইটোপ্লাজম"],
+          "answerIndex": 1,
+          "explanation": "নিউক্লিয়াসে থাকা জিনগত উপাদান কোষের বিভিন্ন কার্যক্রম নিয়ন্ত্রণে ভূমিকা রাখে।"
+        }
+      ]
+    },
+    {
+      "id": "english-grammar",
+      "subjectId": "english",
+      "subject": "ইংরেজি",
+      "chapter": "Grammar Essentials",
+      "title": "Grammar quick check",
+      "description": "বেসিক grammar ও vocabulary-র কয়েকটি প্রশ্নের উত্তর দিয়ে আত্মবিশ্বাস বাড়াও।",
+      "difficulty": "সহজ",
+      "durationMinutes": 4,
+      "questions": [
+        {
+          "id": "grammar-1",
+          "prompt": "Choose the correct plural form of “child”.",
+          "options": ["Childs", "Childes", "Children", "Childrens"],
+          "answerIndex": 2,
+          "explanation": "“Children” is the irregular plural form of “child”."
+        },
+        {
+          "id": "grammar-2",
+          "prompt": "Choose the correct sentence.",
+          "options": [
+            "She go to school.",
+            "She goes to school.",
+            "She going to school.",
+            "She gone to school."
+          ],
+          "answerIndex": 1,
+          "explanation": "In the simple present, “she” takes the verb form “goes”."
+        },
+        {
+          "id": "grammar-3",
+          "prompt": "Choose a synonym for “rapid”.",
+          "options": ["Slow", "Fast", "Quiet", "Small"],
+          "answerIndex": 1,
+          "explanation": "“Fast” has a similar meaning to “rapid”."
+        }
+      ]
+    },
+    {
+      "id": "bangla-byakoron",
+      "subjectId": "bangla",
+      "subject": "বাংলা",
+      "chapter": "ব্যাকরণ",
+      "title": "শব্দ ও পদ পরিচিতি",
+      "description": "বিশেষ্য, সর্বনাম আর বাক্যের প্রাথমিক ধারণা চর্চা করো।",
+      "difficulty": "সহজ",
+      "durationMinutes": 4,
+      "questions": [
+        {
+          "id": "bangla-1",
+          "prompt": "ব্যক্তি, বস্তু, স্থান বা প্রাণীর নাম বোঝায় কোন পদ?",
+          "options": ["বিশেষ্য", "বিশেষণ", "ক্রিয়া", "অব্যয়"],
+          "answerIndex": 0,
+          "explanation": "কোনো ব্যক্তি, বস্তু, স্থান, প্রাণী বা গুণের নাম বোঝায় যে পদ, তাকে বিশেষ্য বলে।"
+        },
+        {
+          "id": "bangla-2",
+          "prompt": "“রিমা বই পড়ে”—বাক্যে ক্রিয়া কোনটি?",
+          "options": ["রিমা", "বই", "পড়ে", "বাক্য"],
+          "answerIndex": 2,
+          "explanation": "“পড়ে” শব্দটি কাজ করা বোঝাচ্ছে, তাই এটি ক্রিয়া পদ।"
+        },
+        {
+          "id": "bangla-3",
+          "prompt": "“সুন্দর ফুল”—এখানে “সুন্দর” কোন পদ?",
+          "options": ["বিশেষ্য", "বিশেষণ", "সর্বনাম", "ক্রিয়া"],
+          "answerIndex": 1,
+          "explanation": "“সুন্দর” শব্দটি ফুলের গুণ বোঝাচ্ছে, তাই এটি বিশেষণ।"
+        }
+      ]
+    }
+  ]
+}
