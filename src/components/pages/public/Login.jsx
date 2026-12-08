@@ -44,14 +44,16 @@ export default function Login() {
 
       // Check Login Success
       if (response.status === 200) {
+        console.log("Login Successful:", response.data);
         // Get User Information
-        const user = response.data.user;
+        const data = response.data.data;
+        const user = data.user;
 
         // Get Token
-        const token = response.data.token;
+        const token = data.token;
 
         // Get Profile Image
-        const profileImage = response.data.profile_image_url || "";
+        const profileImage = data.profile_image_url || "";
 
         // Check Backend Response
         if (!user || !token) {

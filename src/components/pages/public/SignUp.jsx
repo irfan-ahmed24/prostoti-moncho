@@ -1,22 +1,42 @@
-
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import axios from "axios";
 
 export default function SignUp() {
+  //---------------------------------fatch classes-------------------------
+  const [classes, setClasses] = useState([]);
+  const [academicClassId, setAcademicClassId] = useState("");
+  const [loadingClasses, setLoadingClasses] = useState(true);
+  useEffect(() => {
+    const fetchClasses = async () => {
+      try {
+        const response = await axios.get(
+          "http://127.0.0.1:8000/api/academic-classes",
+        );
+
+        setClasses(response.data.data);
+      } catch (error) {
+        console.error("Failed to load classes:", error);
+      } finally {
+        setLoadingClasses(false);
+      }
+    };
+
+    fetchClasses();
+  }, []);
 
   const navigate = useNavigate();
 
-  // Form Data State
+  // -----------------------------------Form Data State-----------------------------
   const [formData, setFormData] = useState({
     first_name: "",
     last_name: "",
     email: "",
-    mobile: "",
+    phone: "",
     address: "",
     gender: "",
     institution_name: "",
-    class_name: "",
+    academic_class_id: "",
     password: "",
     password_confirmation: "",
     profile_image: null,
@@ -56,7 +76,6 @@ export default function SignUp() {
     setSuccessMessage("");
 
     try {
-
       // Create FormData
       const data = new FormData();
 
@@ -74,7 +93,7 @@ export default function SignUp() {
           headers: {
             Accept: "application/json",
           },
-        }
+        },
       );
 
       // Success Response
@@ -85,11 +104,11 @@ export default function SignUp() {
         first_name: "",
         last_name: "",
         email: "",
-        mobile: "",
+        phone: "",
         address: "",
         gender: "",
         institution_name: "",
-        class_name: "",
+        academic_class_id: "",
         password: "",
         password_confirmation: "",
         profile_image: null,
@@ -101,9 +120,7 @@ export default function SignUp() {
       setTimeout(() => {
         navigate("/login");
       }, 1500);
-
     } catch (error) {
-
       // Validation Errors
       if (error.response?.status === 422) {
         setErrors(error.response.data.errors || {});
@@ -112,10 +129,9 @@ export default function SignUp() {
 
         alert(
           error.response?.data?.message ||
-          "Registration failed. Please try again."
+            "Registration failed. Please try again.",
         );
       }
-
     } finally {
       setLoading(false);
     }
@@ -125,11 +141,7 @@ export default function SignUp() {
   const showError = (field) => {
     if (!errors[field]) return null;
 
-    return (
-      <p className="text-red-500 text-sm mt-1">
-        {errors[field][0]}
-      </p>
-    );
+    return <p className="text-red-500 text-sm mt-1">{errors[field][0]}</p>;
   };
 
   return (
@@ -140,13 +152,11 @@ export default function SignUp() {
 
       <div className="w-full py-7 flex justify-center">
         <div className="bg-white dark:bg-[#021330] dark:text-gray-300 p-8 w-full max-w-[43rem] rounded-3xl shadow-2xl">
-
           <h1 className="text-2xl font-galada text-center text-blue-700 dark:text-[#457cdb]">
             সাইন আপ করুন
           </h1>
 
           <form onSubmit={handleSubmit} encType="multipart/form-data">
-
             {/* Success Message */}
             {successMessage && (
               <p className="text-green-600 text-center my-3">
@@ -155,7 +165,6 @@ export default function SignUp() {
             )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-2">
-
               <div>
                 <label htmlFor="first_name">নামের প্রথম অংশ</label>
                 <br />
@@ -185,11 +194,9 @@ export default function SignUp() {
                 />
                 {showError("last_name")}
               </div>
-
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-2">
-
               <div>
                 <label htmlFor="email">ইমেইল ঠিকানা</label>
                 <br />
@@ -206,24 +213,22 @@ export default function SignUp() {
               </div>
 
               <div>
-                <label htmlFor="mobile">মোবাইল নম্বর</label>
+                <label htmlFor="phone">মোবাইল নম্বর</label>
                 <br />
                 <input
                   type="text"
-                  id="mobile"
-                  name="mobile"
-                  value={formData.mobile}
+                  id="phone"
+                  name="phone"
+                  value={formData.phone}
                   onChange={handleChange}
                   placeholder="01XXXXXXXXX"
                   className="w-full dark:bg-[#0c2e69] border-emerald-300 border rounded-lg outline-none py-2 px-3"
                 />
-                {showError("mobile")}
+                {showError("phone")}
               </div>
-
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-2">
-
               <div>
                 <label htmlFor="address">ঠিকানা</label>
                 <br />
@@ -283,7 +288,6 @@ export default function SignUp() {
 
                 {showError("gender")}
               </div>
-
             </div>
 
             <div>
@@ -302,27 +306,32 @@ export default function SignUp() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-2">
-
               <div>
-                <label htmlFor="class_name">শ্রেণি</label>
+                <label htmlFor="academic_class_id">শ্রেণি</label>
                 <br />
 
                 <select
-                  name="class_name"
-                  id="class_name"
-                  value={formData.class_name}
+                  name="academic_class_id"
+                  id="academic_class_id"
+                  value={formData.academic_class_id}
                   onChange={handleChange}
+                  disabled={loadingClasses}
                   className="w-full dark:bg-[#0c2e69] border-emerald-300 border rounded-lg outline-none py-2 px-3"
                 >
-                  <option value="">ক্লাস নির্বাচন করুন</option>
-                  <option value="6">6</option>
-                  <option value="7">7</option>
-                  <option value="8">8</option>
-                  <option value="9">9</option>
-                  <option value="10">10</option>
+                  <option value="">
+                    {loadingClasses
+                      ? "ক্লাস লোড হচ্ছে..."
+                      : "ক্লাস নির্বাচন করুন"}
+                  </option>
+
+                  {classes.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.name}
+                    </option>
+                  ))}
                 </select>
 
-                {showError("class_name")}
+                {showError("academic_class_id")}
               </div>
 
               <div>
@@ -340,11 +349,9 @@ export default function SignUp() {
 
                 {showError("profile_image")}
               </div>
-
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-2">
-
               <div>
                 <label htmlFor="password">পাসওয়ার্ড</label>
                 <br />
@@ -380,7 +387,6 @@ export default function SignUp() {
 
                 {showError("password")}
               </div>
-
             </div>
 
             <button
@@ -390,7 +396,6 @@ export default function SignUp() {
             >
               {loading ? "অপেক্ষা করুন..." : "সাইন আপ করুন"}
             </button>
-
           </form>
         </div>
       </div>
